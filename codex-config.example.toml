@@ -1,0 +1,22 @@
+# Codex 配置示例 - 用于 GLM 代理
+# 复制到 ~/.codex/config.toml
+
+model_provider = "glm-proxy"
+model = "gpt-4o"  # 会被代理映射到 glm-5.1
+
+[model_providers.glm-proxy]
+name = "GLM via Proxy"
+base_url = "http://localhost:18765/v1"
+wire_api = "responses"
+
+# 启动方式:
+# 1. 设置环境变量 GLM_API_KEY (你的智谱API Key)
+# 2. 运行: python proxy.py
+# 3. 启动 codex
+
+# 可用模型映射 (gpt-4o -> glm-5.1):
+#   gpt-4o       -> glm-5.1      (推荐，最强编程模型)
+#   gpt-4o-mini  -> glm-4.7-flash (轻量快速)
+#   gpt-4        -> glm-5.1
+#   gpt-3.5-turbo -> glm-4.7-flash
+#   也可以直接传智谱模型名: glm-5.1, glm-5-turbo, glm-4.7 等
